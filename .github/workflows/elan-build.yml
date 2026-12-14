@@ -38,8 +38,12 @@ jobs:
 
       - name: Collect APK
         run: |
+          find AnkiDroid/build/outputs -name '*.apk' -exec ls -la {} \;
+          APK=$(find AnkiDroid/build/outputs -name '*.apk' | grep -i universal | head -1)
+          [ -n "$APK" ] || APK=$(find AnkiDroid/build/outputs -name '*.apk' | grep -i arm64 | head -1)
+          [ -n "$APK" ] || APK=$(find AnkiDroid/build/outputs -name '*.apk' | head -1)
           mkdir out
-          cp "$(find AnkiDroid/build/outputs/apk/full/debug -name '*universal*.apk' | head -1)" out/Elan.apk
+          cp "$APK" out/Elan.apk
           ls -la out
 
       - uses: actions/upload-artifact@v4
