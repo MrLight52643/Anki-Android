@@ -413,7 +413,7 @@ open class PrefsRepository protected constructor(
 
     //region Appearance
 
-    var appTheme: AppTheme by enumPref(R.string.app_theme_key, AppTheme.FOLLOW_SYSTEM)
+    var appTheme: AppTheme by enumPref(R.string.app_theme_key, AppTheme.DAY) // "Élan": light by default
     var dayTheme: DayTheme by enumPref(R.string.day_theme_key, DayTheme.LIGHT)
     var nightTheme: NightTheme by enumPref(R.string.night_theme_key, NightTheme.BLACK)
 

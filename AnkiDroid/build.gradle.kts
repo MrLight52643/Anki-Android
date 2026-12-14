@@ -223,9 +223,10 @@ android {
             // A Gradle property also allows the preference to be shared across worktrees.
             isTestCoverageEnabled = project.isCoverageEnabled()
 
-            // make the icon red if in debug mode
-            resValue("color", "anki_foreground_icon_color_0", "#FFFF0000")
-            resValue("color", "anki_foreground_icon_color_1", "#FFFF0000")
+            // "Élan" personal build: orange icon and own name
+            resValue("color", "anki_foreground_icon_color_0", "#FFC2410C")
+            resValue("color", "anki_foreground_icon_color_1", "#FFB23F00")
+            resValue("string", "app_name", "Élan")
         }
         named("release") {
             isTestCoverageEnabled = testReleaseBuild

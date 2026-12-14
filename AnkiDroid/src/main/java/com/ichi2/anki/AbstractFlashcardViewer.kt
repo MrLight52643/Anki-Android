@@ -935,6 +935,7 @@ abstract class AbstractFlashcardViewer :
             easeButton4!!.hideNextReviewTime()
         }
         flipCardLayout = findViewById(R.id.flashcard_layout_flip)
+        flipCardLayout?.let { com.ichi2.anki.elan.ElanReviewerStyle.styleShowAnswer(it) }
         flipCardLayout?.let { layout ->
             if (minimalClickSpeed == 0) {
                 layout.setOnClickListener(flipCardListener)
@@ -981,10 +982,7 @@ abstract class AbstractFlashcardViewer :
             buttonHeightSet = true
         }
         initialFlipCardHeight = flipCardLayout!!.layoutParams.height
-        if (largeAnswerButtons) {
-            val params = flipCardLayout!!.layoutParams
-            params.height = initialFlipCardHeight * 2
-        }
+        // "Élan" redesign: the "show answer" button height is set by ElanReviewerStyle
         answerField = findViewById(R.id.answer_field)
         initControls()
 
@@ -1135,24 +1133,26 @@ abstract class AbstractFlashcardViewer :
     protected open fun displayAnswerBottomBar() {
         flipCardLayout!!.isClickable = false
         easeButtonsLayout!!.visibility = View.VISIBLE
-        if (largeAnswerButtons) {
-            easeButtonsLayout!!.orientation = LinearLayout.VERTICAL
-            easeButtonsLayout!!.removeAllViewsInLayout()
-            easeButton1!!.detachFromParent()
-            easeButton2!!.detachFromParent()
-            easeButton3!!.detachFromParent()
-            easeButton4!!.detachFromParent()
-            val row1 = LinearLayout(baseContext)
-            row1.orientation = LinearLayout.HORIZONTAL
-            val row2 = LinearLayout(baseContext)
-            row2.orientation = LinearLayout.HORIZONTAL
-            easeButton2!!.addTo(row1)
-            easeButton4!!.addTo(row1)
-            easeButton1!!.addTo(row2)
-            easeButton3!!.addTo(row2)
-            easeButtonsLayout!!.addView(row1)
-            easeButtonsLayout!!.addView(row2)
-        }
+        // "Élan" redesign: two large buttons (Pas su / Su) above two small ones (Difficile / Trop facile)
+        easeButtonsLayout!!.orientation = LinearLayout.VERTICAL
+        easeButtonsLayout!!.removeAllViewsInLayout()
+        easeButton1!!.detachFromParent()
+        easeButton2!!.detachFromParent()
+        easeButton3!!.detachFromParent()
+        easeButton4!!.detachFromParent()
+        val elanPadding = (12 * resources.displayMetrics.density).toInt()
+        easeButtonsLayout!!.setPadding(elanPadding, elanPadding / 2, elanPadding, elanPadding / 2)
+        val bigRow = LinearLayout(this)
+        bigRow.orientation = LinearLayout.HORIZONTAL
+        val smallRow = LinearLayout(this)
+        smallRow.orientation = LinearLayout.HORIZONTAL
+        easeButton1!!.addTo(bigRow)
+        easeButton3!!.addTo(bigRow)
+        easeButton2!!.addTo(smallRow)
+        easeButton4!!.addTo(smallRow)
+        val rowParams = { LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) }
+        easeButtonsLayout!!.addView(bigRow, rowParams())
+        easeButtonsLayout!!.addView(smallRow, rowParams())
         val after = Runnable { flipCardLayout!!.visibility = View.GONE }
 
         // hide "Show Answer" button

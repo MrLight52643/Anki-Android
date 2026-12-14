@@ -120,6 +120,23 @@ class EaseButton(
     fun requestFocus() {
     }
 
+    /** "Élan" redesign: restyle the button after [setup] */
+    fun applyElanStyle(
+        background: android.graphics.drawable.Drawable,
+        textColor: Int,
+        label: String,
+        heightPx: Int,
+        marginPx: Int,
+    ) {
+        layout.background = background
+        easeTextView.text = label
+        easeTextView.setTextColor(textColor)
+        easeTimeView.setTextColor(textColor)
+        (layout.layoutParams as? ViewGroup.MarginLayoutParams)?.setMargins(marginPx, marginPx, marginPx, marginPx)
+        layout.layoutParams.height = heightPx
+        layout.requestLayout()
+    }
+
     fun setup(
         backgroundColor: Int,
         textColor: Int,

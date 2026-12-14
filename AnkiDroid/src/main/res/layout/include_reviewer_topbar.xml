@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/top_bar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -87,6 +88,39 @@
             tools:visibility="visible"
             />
         </LinearLayout>
+        <!-- "Élan" redesign: combo of correct answers -->
+        <com.ichi2.ui.FixedTextView
+            android:id="@+id/elan_combo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@+id/card_time"
+            android:layout_alignTop="@+id/card_time"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/elan_combo_bg"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="1dp"
+            android:paddingBottom="1dp"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="×8"
+            tools:visibility="visible"
+            />
+        <!-- "Élan" redesign: session progress -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/elan_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/card_time"
+            android:layout_marginTop="6dp"
+            android:max="1000"
+            app:indicatorColor="#C2410C"
+            app:trackColor="#FED7AA"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="6dp"
+            />
         <Chronometer
             android:id="@+id/card_time"
             android:layout_width="wrap_content"

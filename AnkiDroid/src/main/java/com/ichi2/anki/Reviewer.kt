@@ -1452,6 +1452,14 @@ open class Reviewer :
         easeButton3!!.setup(background[2], textColor[2], CommonString.ease_button_good)
         easeButton4!!.setVisibility(View.VISIBLE)
         easeButton3!!.requestFocus()
+        // "Élan" redesign
+        com.ichi2.anki.elan.ElanReviewerStyle.styleAnswerButtons(
+            this,
+            easeButton1!!,
+            easeButton2!!,
+            easeButton3!!,
+            easeButton4!!,
+        )
 
         // Show next review time
         if (shouldShowNextReviewTime()) {
@@ -1541,6 +1549,24 @@ open class Reviewer :
         textBarNew.text = newCount
         textBarLearn.text = lrnCount
         textBarReview.text = revCount
+        updateElanProgress(counts.count())
+    }
+
+    /** "Élan" redesign: session progress bar and combo counter in the top bar */
+    private var elanAnswered = 0
+    private var elanCombo = 0
+
+    private fun updateElanProgress(remaining: Int) {
+        findViewById<com.google.android.material.progressindicator.LinearProgressIndicator>(R.id.elan_progress)?.let { bar ->
+            val total = elanAnswered + remaining
+            bar.max = 1000
+            bar.setProgressCompat(if (total == 0) 0 else elanAnswered * 1000 / total, true)
+        }
+        findViewById<TextView>(R.id.elan_combo)?.let { combo ->
+            combo.visibility = if (elanCombo >= 3) View.VISIBLE else View.GONE
+            combo.text = "×$elanCombo"
+            combo.contentDescription = getString(R.string.elan_combo_message, elanCombo)
+        }
     }
 
     override fun fillFlashcard() {
@@ -1587,6 +1613,9 @@ open class Reviewer :
             }
         }.also {
             previousCardId = cardId
+            // "Élan" redesign: streak of correct answers and session progress
+            elanAnswered++
+            elanCombo = if (rating == Rating.AGAIN) 0 else elanCombo + 1
             if (rating == Rating.AGAIN && wasLeech) {
                 state.topCard.load(getColUnsafe)
                 val leechMessage: String =

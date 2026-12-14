@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- "Élan" personal redesign: French-only strings, not translated. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="elan_streak_days" translatable="false">jours d’affilée</string>
+    <string name="elan_streak_day" translatable="false">jour d’affilée</string>
+    <string name="elan_daily_goal" translatable="false">Objectif du jour</string>
+    <string name="elan_last_weeks" translatable="false">5 dernières semaines</string>
+    <string name="elan_reviews_total" translatable="false">%d révisions</string>
+    <string name="elan_resume" translatable="false">Réviser maintenant</string>
+    <string name="elan_goal_remaining" translatable="false">Plus que %d pour atteindre ton objectif</string>
+    <string name="elan_goal_reached" translatable="false">Objectif atteint, bravo</string>
+    <string name="elan_your_decks" translatable="false">Tes paquets</string>
+    <string name="elan_goal_dialog_title" translatable="false">Objectif quotidien</string>
+    <string name="elan_goal_dialog_hint" translatable="false">Nombre de révisions par jour</string>
+    <string name="elan_not_known" translatable="false">Pas su</string>
+    <string name="elan_known" translatable="false">Su</string>
+    <string name="elan_hard" translatable="false">Difficile</string>
+    <string name="elan_too_easy" translatable="false">Trop facile</string>
+    <string name="elan_combo_message" translatable="false">%d bonnes réponses d’affilée — continue</string>
+</resources>

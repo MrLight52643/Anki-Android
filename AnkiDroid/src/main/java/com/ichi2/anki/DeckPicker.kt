@@ -315,6 +315,9 @@ open class DeckPicker :
     private var backgroundImageErrorShown = false
     private lateinit var pullToSyncWrapper: SwipeRefreshLayout
 
+    /** "Élan" redesign: header with streak, daily goal and heatmap above the deck list */
+    private lateinit var elanHeaderAdapter: com.ichi2.anki.elan.ElanHeaderAdapter
+
     @VisibleForTesting
     lateinit var floatingActionMenu: DeckPickerFloatingActionMenu
 
@@ -596,7 +599,18 @@ open class DeckPicker :
             )
         // The first list may arrive after RecyclerView restores its view hierarchy.
         deckListAdapter.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
-        deckPickerBinding.decks.adapter = deckListAdapter
+        elanHeaderAdapter =
+            com.ichi2.anki.elan.ElanHeaderAdapter(
+                onResume = {
+                    launchCatchingTask {
+                        val did = withCol { decks.selected() }
+                        handleDeckSelection(did, DeckSelectionType.SKIP_STUDY_OPTIONS)
+                    }
+                },
+                onGoalChanged = { refreshElanHeader() },
+            )
+        deckPickerBinding.decks.adapter =
+            androidx.recyclerview.widget.ConcatAdapter(elanHeaderAdapter, deckListAdapter)
         if (bottomNavigationEnabled) {
             deckPickerBinding.decks.addItemDecoration(
                 DeckHierarchyLinesDecoration(this, deckListAdapter),
@@ -945,7 +959,8 @@ open class DeckPicker :
             // its scroll position unless the selected deck actually changed.
             if (deckId == lastFocusedDeck) return
             if (deckListAdapter.currentList.isEmpty() || deckListAdapter.currentList != viewModel.flowOfDeckList.value.data) return
-            val position = viewModel.findDeckPosition(deckId)
+            // +1: the "Élan" header is the first item of the list
+            val position = viewModel.findDeckPosition(deckId) + 1
 
             // Skip centering if the deck is already on screen.
             // Scrolling during a tap animation causes deck labels to overlap on older devices.
@@ -2375,6 +2390,16 @@ open class DeckPicker :
     fun updateDeckList() {
         launchCatchingTask {
             withProgress { viewModel.updateDeckList().join() }
+        }
+        refreshElanHeader()
+    }
+
+    /** "Élan" redesign: reload streak, daily goal and heatmap */
+    private fun refreshElanHeader() {
+        if (!::elanHeaderAdapter.isInitialized) return
+        launchCatchingTask {
+            val stats = withCol { com.ichi2.anki.elan.ElanStats.compute(this) }
+            elanHeaderAdapter.update(stats)
         }
     }
 
