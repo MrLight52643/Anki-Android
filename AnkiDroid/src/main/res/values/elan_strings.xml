@@ -13,10 +13,10 @@
     <string name="elan_your_decks" translatable="false">Tes paquets</string>
     <string name="elan_goal_dialog_title" translatable="false">Objectif quotidien</string>
     <string name="elan_goal_dialog_hint" translatable="false">Nombre de révisions par jour</string>
-    <string name="elan_not_known" translatable="false">Pas su</string>
-    <string name="elan_known" translatable="false">Su</string>
-    <string name="elan_hard" translatable="false">Difficile</string>
-    <string name="elan_too_easy" translatable="false">Trop facile</string>
+    <string name="elan_not_known" translatable="false">À revoir</string>
+    <string name="elan_known" translatable="false">Mémorisé</string>
+    <string name="elan_hard" translatable="false">Assez bien</string>
+    <string name="elan_too_easy" translatable="false">Excellent</string>
     <string name="elan_combo_message" translatable="false">%d bonnes réponses d’affilée — continue</string>
     <string name="elan_drawer_tagline" translatable="false">Un peu chaque jour</string>
 </resources>

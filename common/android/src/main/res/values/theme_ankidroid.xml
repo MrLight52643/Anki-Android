@@ -63,7 +63,7 @@
         <item name="easyBackgroundColor">@color/material_light_blue_100</item>
         <!-- Study Screen button drawables -->
         <item name="showAnswerButtonBackground">#1C1917</item>
-        <item name="showAnswerColor">@color/material_blue_grey_700</item>
+        <item name="showAnswerColor">#FFF6EF</item>
         <!-- Card Browser Colors -->
         <item name="cardBrowserDivider">#CCCCCC</item>
         <!-- Browser colors -->

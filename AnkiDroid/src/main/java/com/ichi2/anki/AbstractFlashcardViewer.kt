@@ -1146,9 +1146,10 @@ abstract class AbstractFlashcardViewer :
         bigRow.orientation = LinearLayout.HORIZONTAL
         val smallRow = LinearLayout(this)
         smallRow.orientation = LinearLayout.HORIZONTAL
+        // 2×2 grid, in increasing order: À revoir, Assez bien / Mémorisé, Excellent
         easeButton1!!.addTo(bigRow)
-        easeButton3!!.addTo(bigRow)
-        easeButton2!!.addTo(smallRow)
+        easeButton2!!.addTo(bigRow)
+        easeButton3!!.addTo(smallRow)
         easeButton4!!.addTo(smallRow)
         val rowParams = { LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) }
         easeButtonsLayout!!.addView(bigRow, rowParams())

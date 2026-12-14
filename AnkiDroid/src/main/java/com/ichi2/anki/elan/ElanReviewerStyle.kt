@@ -38,7 +38,7 @@ object ElanReviewerStyle {
         return RippleDrawable(ColorStateList.valueOf(Color.argb(40, 0, 0, 0)), shape, mask)
     }
 
-    /** Again / Hard / Good / Easy */
+    /** Again / Hard / Good / Easy: 4 equal buttons in a 2×2 grid */
     fun styleAnswerButtons(
         context: Context,
         again: EaseButton,
@@ -46,35 +46,35 @@ object ElanReviewerStyle {
         good: EaseButton,
         easy: EaseButton,
     ) {
-        val big = context.px(64)
-        val small = context.px(44)
+        val height = context.px(60)
         val margin = context.px(5)
+        val red = Color.parseColor("#B91C1C")
         again.applyElanStyle(
-            rounded(context, Color.WHITE, ElanColors.INK),
-            ElanColors.INK,
+            rounded(context, Color.WHITE, red, radiusDp = 18),
+            red,
             context.getString(R.string.elan_not_known),
-            big,
-            margin,
-        )
-        good.applyElanStyle(
-            rounded(context, ElanColors.ORANGE),
-            Color.WHITE,
-            context.getString(R.string.elan_known),
-            big,
+            height,
             margin,
         )
         hard.applyElanStyle(
-            rounded(context, Color.TRANSPARENT, radiusDp = 12),
-            ElanColors.GREY,
+            rounded(context, Color.parseColor("#FFEDD5"), radiusDp = 18),
+            Color.parseColor("#9A3412"),
             context.getString(R.string.elan_hard),
-            small,
+            height,
+            margin,
+        )
+        good.applyElanStyle(
+            rounded(context, ElanColors.ORANGE, radiusDp = 18),
+            Color.WHITE,
+            context.getString(R.string.elan_known),
+            height,
             margin,
         )
         easy.applyElanStyle(
-            rounded(context, Color.TRANSPARENT, radiusDp = 12),
-            ElanColors.GREY,
+            rounded(context, Color.parseColor("#15803D"), radiusDp = 18),
+            Color.WHITE,
             context.getString(R.string.elan_too_easy),
-            small,
+            height,
             margin,
         )
     }
