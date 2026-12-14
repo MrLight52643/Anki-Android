@@ -18,4 +18,5 @@
     <string name="elan_hard" translatable="false">Difficile</string>
     <string name="elan_too_easy" translatable="false">Trop facile</string>
     <string name="elan_combo_message" translatable="false">%d bonnes réponses d’affilée — continue</string>
+    <string name="elan_drawer_tagline" translatable="false">Un peu chaque jour</string>
 </resources>

@@ -38,19 +38,38 @@
             android:minWidth="48dp"
             android:padding="12dp"
             android:background="?attr/selectableItemBackgroundBorderless" />
-        <com.ichi2.ui.FixedTextView
-            android:id="@+id/deck_name"
+        <!-- "Élan" redesign: deck name with a "N à faire" chip below -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:background="@color/transparent"
-            android:gravity="start|center_vertical"
-            android:maxLines="2"
-            android:ellipsize="end"
-            android:textColor="?android:textColorPrimary"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            tools:text="Deck name" />
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+            <com.ichi2.ui.FixedTextView
+                android:id="@+id/deck_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:gravity="start|center_vertical"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:textColor="?android:textColorPrimary"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                tools:text="Deck name" />
+            <com.ichi2.ui.FixedTextView
+                android:id="@+id/deck_elan_due"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="14 à faire" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
@@ -61,7 +80,7 @@
         android:layout_height="wrap_content"
         android:minHeight="48dp"
         android:minWidth="70dp"
-        android:gravity="end"
+        android:gravity="end|center_vertical"
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true" >
         <com.ichi2.ui.FixedTextView

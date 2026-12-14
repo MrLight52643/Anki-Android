@@ -76,6 +76,9 @@ class DeckAdapter(
     /** Visual offset applied to non-root expanders without moving the deck name. */
     val nestedExpanderOffset = 2.dp.toPx(context).toFloat()
 
+    /** "Élan" redesign: vertical padding inside a deck card */
+    private val elanVerticalPadding = 8.dp.toPx(context)
+
     // Flags
     private var hasSubdecks = false
 
@@ -125,7 +128,10 @@ class DeckAdapter(
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int,
-    ): ViewHolder = ViewHolder(ItemDeckBinding.inflate(layoutInflater, parent, false))
+    ): ViewHolder =
+        ViewHolder(ItemDeckBinding.inflate(layoutInflater, parent, false)).also {
+            com.ichi2.anki.elan.ElanDeckStyle.prepareRow(it.binding.root)
+        }
 
     override fun onBindViewHolder(
         holder: ViewHolder,
@@ -135,14 +141,14 @@ class DeckAdapter(
         val node = getItem(position)
         // Set the expander icon and padding according to whether or not there are any subdecks
         if (hasSubdecks) {
-            binding.deckLayout.setPaddingRelative(startPaddingSmall, 0, endPadding, 0)
+            binding.deckLayout.setPaddingRelative(startPaddingSmall, elanVerticalPadding, endPadding, elanVerticalPadding)
             binding.deckExpander.isVisible = true
             // Create the correct expander for this deck
             runBlocking { setDeckExpander(binding.deckExpander, holder.binding.indentView, node) }
         } else {
             binding.deckExpander.isGone = true
             binding.indentView.minimumWidth = 0
-            binding.deckLayout.setPaddingRelative(startPadding, 0, endPadding, 0)
+            binding.deckLayout.setPaddingRelative(startPadding, elanVerticalPadding, endPadding, elanVerticalPadding)
         }
         if (node.canCollapse) {
             binding.deckExpander.setOnClickListener {
@@ -152,19 +158,10 @@ class DeckAdapter(
             binding.deckExpander.isClickable = false
             binding.deckExpander.setOnClickListener(null)
         }
-        holder.binding.deckLayout.setBackgroundResource(rowCurrentDrawable)
-        // set a different background color for the current selected deck
-        if (node.isSelected) {
-            if (activityHasBackground) {
-                val background =
-                    holder.binding.deckLayout.background
-                        .mutate()
-                background.alpha = (255 * SELECTED_DECK_ALPHA_AGAINST_BACKGROUND).toInt()
-                holder.binding.deckLayout.background = background
-            }
-        } else {
-            holder.binding.deckLayout.setBackgroundResource(selectableItemBackground)
-        }
+        // "Élan" redesign: each deck is a rounded card, the selected one is outlined in orange
+        holder.binding.deckLayout.background =
+            com.ichi2.anki.elan.ElanDeckStyle
+                .card(holder.binding.root.context, node.isSelected)
         // Set deck name and colour. Filtered decks have their own colour
         binding.deckName.text = node.lastDeckNameComponent
         binding.deckName.setTextColor(if (node.filtered) deckNameDynColor else deckNameDefaultColor)
@@ -176,6 +173,16 @@ class DeckAdapter(
         binding.deckLearn.setTextColor(if (node.lrnCount == 0) zeroCountColor else learnCountColor)
         binding.deckReview.text = node.revCount.toString()
         binding.deckReview.setTextColor(if (node.revCount == 0) zeroCountColor else reviewCountColor)
+        com.ichi2.anki.elan.ElanDeckStyle.styleCounts(
+            binding.deckNew,
+            binding.deckLearn,
+            binding.deckReview,
+            node.newCount,
+            node.lrnCount,
+            node.revCount,
+            zeroCountColor,
+        )
+        com.ichi2.anki.elan.ElanDeckStyle.styleDueChip(binding.deckElanDue, node.newCount + node.lrnCount + node.revCount)
 
         holder.binding.deckLayout.setOnClickListener { onDeckSelected(node.did) }
         holder.binding.deckLayout.setOnLongClickListener {
