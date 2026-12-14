@@ -1,0 +1,58 @@
+# "Élan": builds the personal APK and publishes it as a GitHub Release.
+name: Build Élan APK
+
+on:
+  push:
+    branches: [elan]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: elan-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build settings and stable signing key
+        run: |
+          printf 'fatal_warnings=false\nenable_leak_canary=false\n' > local.properties
+          mkdir -p ~/.android
+          cp .elan/debug.keystore ~/.android/debug.keystore
+
+      - name: Compile
+        run: ./gradlew --no-daemon --stacktrace :AnkiDroid:assembleFullDebug
+
+      - name: Collect APK
+        run: |
+          mkdir out
+          cp "$(find AnkiDroid/build/outputs/apk/full/debug -name '*universal*.apk' | head -1)" out/Elan.apk
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Elan-APK
+          path: out/Elan.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="elan-${{ github.run_number }}"
+          gh release create "$TAG" out/Elan.apk \
+            --target "${{ github.sha }}" \
+            --title "Élan ${{ github.run_number }}" \
+            --notes "Installe Elan.apk sur ton téléphone. S'installe à côté d'AnkiDroid."
